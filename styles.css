@@ -1,0 +1,781 @@
+/* Custom CSS for Energy Solutions Website */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Scroll Navigation Dots */
+.scroll-dot {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.scroll-dot:hover {
+    transform: scale(1.2);
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.scroll-dot.active {
+    background-color: #10b981 !important;
+    transform: scale(1.3);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+}
+
+/* Scroll dot tooltip */
+.scroll-dot::before {
+    content: attr(data-section);
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-right: 10px;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+}
+
+.scroll-dot:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Dark mode for scroll dots */
+.dark .scroll-dot::before {
+    background: rgba(255, 255, 255, 0.9);
+    color: #1f2937;
+}
+
+/* Scroll dot pulse animation for active state */
+.scroll-dot.active {
+    animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #10b981;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #059669;
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+    background: #1f2937;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #34d399;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #10b981;
+}
+
+/* Header animations */
+header {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Dropdown menu animations */
+.group:hover .group-hover\:opacity-100 {
+    animation: fadeInDown 0.3s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Menu Animations */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+.animate-slideDown {
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+.animate-slideUp {
+    animation: slideUp 0.3s ease-out forwards;
+}
+
+/* Mobile Menu Styles */
+#mobileMenu {
+    transition: all 0.3s ease-in-out;
+}
+
+#mobileMenu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#mobileSolutionsMenu {
+    transition: all 0.3s ease-in-out;
+    max-height: 0;
+    overflow: hidden;
+}
+
+#mobileSolutionsMenu.show {
+    max-height: 300px;
+}
+
+/* Mobile Responsive Improvements */
+@media (max-width: 1024px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    /* Mobile menu button improvements */
+    #mobileMenuBtn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+    
+    #mobileMenuBtn:hover {
+        background-color: rgba(0, 0, 0, 0.1);
+    }
+    
+    #mobileMenuBtn.active {
+        background-color: rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Mobile menu content improvements */
+    #mobileMenu .py-4 {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+    
+    #mobileMenu .space-y-2 > * {
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Mobile solutions submenu improvements */
+    #mobileSolutionsMenu {
+        background-color: rgba(0, 0, 0, 0.02);
+        border-radius: 8px;
+        margin-top: 0.5rem;
+    }
+    
+    #mobileSolutionsMenu a {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Header height adjustment for mobile */
+    header .h-16 {
+        height: 4rem;
+    }
+    
+    /* Logo size adjustment */
+    .text-2xl {
+        font-size: 1.5rem;
+    }
+    
+    /* Mobile menu button size */
+    #mobileMenuBtn {
+        width: 36px;
+        height: 36px;
+    }
+    
+    /* Mobile menu spacing */
+    #mobileMenu .py-4 {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    
+    /* Mobile CTA button improvements */
+    #mobileMenu .mx-4.mt-4 {
+        margin: 1rem 1rem 0 1rem;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Container padding for very small screens */
+    .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    
+    /* Header height for very small screens */
+    header .h-16 {
+        height: 3.5rem;
+    }
+    
+    /* Logo size for very small screens */
+    .text-2xl {
+        font-size: 1.25rem;
+    }
+    
+    /* Mobile menu button for very small screens */
+    #mobileMenuBtn {
+        width: 32px;
+        height: 32px;
+    }
+    
+    /* Mobile menu text size */
+    #mobileMenu .text-sm {
+        font-size: 0.875rem;
+    }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    /* Larger touch targets for mobile */
+    #mobileMenu a,
+    #mobileMenu button {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+    
+    /* Mobile menu button touch target */
+    #mobileMenuBtn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    /* Solutions submenu touch targets */
+    #mobileSolutionsMenu a {
+        min-height: 48px;
+        padding: 0.875rem 1rem;
+    }
+}
+
+/* Button hover effects */
+.btn-hover-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-hover-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-hover-effect:hover::before {
+    left: 100%;
+}
+
+/* Logo animation */
+.logo-animation {
+    transition: transform 0.3s ease;
+}
+
+.logo-animation:hover {
+    transform: scale(1.05);
+}
+
+/* Navigation link underline effect */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #10b981;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Dark Mode Toggle Button Styles */
+#darkModeToggle {
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #F3F4F6, #E5E7EB);
+}
+
+#darkModeToggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#darkModeToggle:active {
+    transform: scale(0.95);
+}
+
+#darkModeToggle.scale-95 {
+    transform: scale(0.95);
+}
+
+/* Dark mode toggle icon animations */
+#darkModeToggle i {
+    transition: all 0.3s ease-in-out;
+}
+
+#darkModeToggle:hover i {
+    transform: rotate(15deg);
+}
+
+/* Dark mode specific toggle styles */
+.dark #darkModeToggle {
+    background: linear-gradient(135deg, #374151, #4B5563);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark #darkModeToggle:hover {
+    background: linear-gradient(135deg, #4B5563, #6B7280);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Light mode specific toggle styles */
+#darkModeToggle {
+    background: linear-gradient(135deg, #F3F4F6, #E5E7EB);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+#darkModeToggle:hover {
+    background: linear-gradient(135deg, #E5E7EB, #D1D5DB);
+}
+
+/* Dark mode transition for smooth theme switching */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Enhanced focus styles for accessibility */
+#darkModeToggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+}
+
+/* Dark mode toggle animation */
+#darkModeToggle {
+    transition: all 0.3s ease;
+}
+
+#darkModeToggle:hover {
+    transform: rotate(180deg);
+}
+
+/* Ensure smooth transitions for all elements */
+html {
+    transition: background-color 0.3s ease;
+}
+
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode background colors */
+.dark {
+    background-color: #111827;
+    color: #f9fafb;
+}
+
+.dark body {
+    background-color: #111827;
+    color: #f9fafb;
+}
+
+/* Light mode background colors */
+html {
+    background-color: #ffffff;
+}
+
+body {
+    background-color: #ffffff;
+    color: #111827;
+}
+
+/* Loading animation for buttons */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Glass morphism effect for header */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass-effect {
+    background: rgba(17, 24, 39, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Enhanced dropdown styling */
+.dropdown-menu {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark .dropdown-menu {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+/* Values page specific styles */
+.value-card {
+    transition: all 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.dark .value-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Gradient text animation */
+.gradient-text {
+    background: linear-gradient(45deg, #10b981, #3b82f6, #8b5cf6);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Icon pulse animation */
+.icon-pulse {
+    animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Staggered animation for value sections */
+.value-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.value-section.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Enhanced gradient backgrounds */
+.hero-gradient {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 50%, #f0f9ff 100%);
+}
+
+.dark .hero-gradient {
+    background: linear-gradient(135deg, #1f2937 0%, #1e3a8a 50%, #1e40af 100%);
+}
+
+/* Floating elements animation */
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Comprehensive Dark Mode Styles */
+.dark {
+    background-color: #111827 !important;
+    color: #f9fafb !important;
+}
+
+.dark body {
+    background-color: #111827 !important;
+    color: #f9fafb !important;
+}
+
+.dark html {
+    background-color: #111827 !important;
+}
+
+/* Dark mode for all text elements */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: #f9fafb !important;
+}
+
+.dark p, .dark span, .dark div {
+    color: #d1d5db !important;
+}
+
+/* Dark mode for cards and sections */
+.dark .bg-white {
+    background-color: #1f2937 !important;
+}
+
+.dark .bg-gray-50 {
+    background-color: #111827 !important;
+}
+
+.dark .bg-gray-100 {
+    background-color: #374151 !important;
+}
+
+/* Dark mode for borders */
+.dark .border-gray-200 {
+    border-color: #374151 !important;
+}
+
+.dark .border-gray-300 {
+    border-color: #4b5563 !important;
+}
+
+/* Dark mode for shadows */
+.dark .shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2) !important;
+}
+
+.dark .shadow-xl {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Dark mode for gradients */
+.dark .bg-gradient-to-r {
+    background-image: linear-gradient(to right, #1f2937, #374151) !important;
+}
+
+.dark .bg-gradient-to-br {
+    background-image: linear-gradient(to bottom right, #1f2937, #374151) !important;
+}
+
+/* Dark mode for form elements */
+.dark input, .dark select, .dark textarea {
+    background-color: #374151 !important;
+    border-color: #4b5563 !important;
+    color: #f9fafb !important;
+}
+
+.dark input::placeholder, .dark select::placeholder, .dark textarea::placeholder {
+    color: #9ca3af !important;
+}
+
+/* Dark mode for buttons */
+.dark .bg-gray-600 {
+    background-color: #4b5563 !important;
+}
+
+.dark .bg-gray-700 {
+    background-color: #374151 !important;
+}
+
+.dark .bg-gray-800 {
+    background-color: #1f2937 !important;
+}
+
+/* Dark mode for text colors */
+.dark .text-gray-600 {
+    color: #9ca3af !important;
+}
+
+.dark .text-gray-700 {
+    color: #d1d5db !important;
+}
+
+.dark .text-gray-800 {
+    color: #e5e7eb !important;
+}
+
+.dark .text-gray-900 {
+    color: #f9fafb !important;
+}
+
+/* Dark mode for hover states */
+.dark .hover\:bg-gray-50:hover {
+    background-color: #374151 !important;
+}
+
+.dark .hover\:bg-gray-100:hover {
+    background-color: #4b5563 !important;
+}
+
+.dark .hover\:text-gray-600:hover {
+    color: #9ca3af !important;
+}
+
+.dark .hover\:text-gray-700:hover {
+    color: #d1d5db !important;
+}
+
+/* Dark mode for focus states */
+.dark .focus\:ring-green-500:focus {
+    --tw-ring-color: #10b981 !important;
+}
+
+/* Dark mode for mobile menu */
+.dark #mobileMenu {
+    background-color: #1f2937 !important;
+    border-color: #374151 !important;
+}
+
+.dark #mobileSolutionsMenu {
+    background-color: #374151 !important;
+}
+
+/* Dark mode for dropdown menus */
+.dark .dropdown-menu {
+    background-color: #1f2937 !important;
+    border-color: #374151 !important;
+}
+
+/* Dark mode for glass effect */
+.dark .glass-effect {
+    background: rgba(31, 41, 55, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Dark mode for scrollbar */
+.dark ::-webkit-scrollbar-track {
+    background: #1f2937 !important;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #4b5563 !important;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #6b7280 !important;
+}
+
+/* Smooth transitions for all dark mode changes */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Dark mode toggle specific styles */
+.dark #darkModeToggle {
+    background: linear-gradient(135deg, #374151, #4b5563) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #f9fafb !important;
+}
+
+.dark #darkModeToggle:hover {
+    background: linear-gradient(135deg, #4b5563, #6b7280) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Ensure proper contrast in dark mode */
+.dark .text-green-600 {
+    color: #34d399 !important;
+}
+
+.dark .text-blue-600 {
+    color: #60a5fa !important;
+}
+
+.dark .text-purple-600 {
+    color: #a78bfa !important;
+}
+
+.dark .text-orange-600 {
+    color: #fb923c !important;
+}

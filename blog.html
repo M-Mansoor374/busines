@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Blog - Energy Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-white dark:bg-gray-900 transition-colors duration-300">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-lg z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl lg:text-3xl font-bold text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors duration-200">
+                        <i class="fas fa-leaf mr-2"></i>
+                        <span class="hidden sm:inline">Energy</span>Sol
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <div class="relative group">
+                        <button class="flex items-center text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">
+                            Our Solutions
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top">
+                            <div class="py-2">
+                                <a href="solar-panels.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-solar-panel mr-3 text-green-500"></i>
+                                    Solar Panels
+                                </a>
+                                <a href="heat-pump.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-thermometer-half mr-3 text-green-500"></i>
+                                    Heat Pump
+                                </a>
+                                <a href="insulation.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-home mr-3 text-green-500"></i>
+                                    Insulation
+                                </a>
+                                <a href="thermodynamic-tank.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-fire mr-3 text-green-500"></i>
+                                    Thermodynamic Tank
+                                </a>
+                                <a href="global-renovation.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-tools mr-3 text-green-500"></i>
+                                    Global Renovation
+                                </a>
+                                <a href="charging-station.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-charging-station mr-3 text-green-500"></i>
+                                    Charging Station
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="values.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Our Values</a>
+                    <a href="aids.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Aids</a>
+                    <a href="guide.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Free Guide</a>
+                    <a href="blog.html" class="text-green-600 dark:text-green-400 font-medium border-b-2 border-green-600 dark:border-green-400">Our Blog</a>
+                    <a href="simulator.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Simulator</a>
+                </nav>
+
+                <!-- Right Side Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- CTA Button -->
+                    <a href="study.html" class="hidden sm:inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl">
+                        <i class="fas fa-calculator mr-2"></i>
+                        Free Study
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="lg:hidden hidden">
+                <div class="py-4 border-t border-gray-200 dark:border-gray-700">
+                    <div class="space-y-2">
+                        <div class="relative">
+                            <button id="mobileSolutionsBtn" class="w-full flex items-center justify-between px-4 py-3 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200">
+                                <span class="font-medium">Our Solutions</span>
+                                <i class="fas fa-chevron-down transition-transform duration-200"></i>
+                            </button>
+                            <div id="mobileSolutionsMenu" class="hidden pl-4 space-y-1">
+                                <a href="solar-panels.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-solar-panel mr-2 text-green-500"></i>Solar Panels
+                                </a>
+                                <a href="heat-pump.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-thermometer-half mr-2 text-green-500"></i>Heat Pump
+                                </a>
+                                <a href="insulation.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-home mr-2 text-green-500"></i>Insulation
+                                </a>
+                                <a href="thermodynamic-tank.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-fire mr-2 text-green-500"></i>Thermodynamic Tank
+                                </a>
+                                <a href="global-renovation.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-tools mr-2 text-green-500"></i>Global Renovation
+                                </a>
+                                <a href="charging-station.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-charging-station mr-2 text-green-500"></i>Charging Station
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <a href="values.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Our Values</a>
+                        <a href="aids.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Aids</a>
+                        <a href="guide.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Free Guide</a>
+                        <a href="blog.html" class="block px-4 py-3 text-green-600 dark:text-green-400 font-medium bg-green-50 dark:bg-green-900/20 rounded-lg">Our Blog</a>
+                        <a href="simulator.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Simulator</a>
+                        
+                        <!-- Mobile CTA Button -->
+                        <a href="study.html" class="block mx-4 mt-4 px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg text-center transition-colors duration-200 shadow-lg">
+                            <i class="fas fa-calculator mr-2"></i>
+                            Free Study
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-16 lg:pt-20 min-h-screen">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-green-50 to-blue-50 dark:from-gray-800 dark:to-gray-900 py-20 lg:py-32">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6">
+                        <span class="text-green-600 dark:text-green-400">Energy</span> 
+                        <span class="text-gray-700 dark:text-gray-300">Blog</span>
+                    </h1>
+                    <p class="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Stay informed about the latest trends, tips, and insights in energy transition and sustainable living.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content will be added here -->
+        <section class="py-20 lg:py-32 bg-white dark:bg-gray-900">
+            <div class="container mx-auto px-4 lg:px-8">
+                <!-- Featured Article -->
+                <div class="max-w-4xl mx-auto mb-20">
+                    <div class="bg-gradient-to-r from-green-600 to-blue-600 rounded-3xl p-8 lg:p-12 text-white overflow-hidden relative">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-32 translate-x-32"></div>
+                        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-24 -translate-x-24"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center mb-6">
+                                <span class="bg-white/20 px-4 py-2 rounded-full text-sm font-medium">Featured</span>
+                                <span class="ml-4 text-green-100">December 15, 2024</span>
+                            </div>
+                            <h2 class="text-3xl lg:text-4xl font-bold mb-6">
+                                The Complete Guide to Solar Panel Installation in 2024
+                            </h2>
+                            <p class="text-xl text-green-100 mb-8 max-w-2xl">
+                                Everything you need to know about installing solar panels, from choosing the right system to maximizing your energy savings and ROI.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="Author" class="w-12 h-12 rounded-full mr-4">
+                                    <div>
+                                        <p class="font-semibold">By Energy Expert</p>
+                                        <p class="text-green-100 text-sm">Senior Energy Consultant</p>
+                                    </div>
+                                </div>
+                                <button class="bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200">
+                                    Read Full Article
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Categories -->
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                        Explore Categories
+                    </h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300">
+                        Find articles that match your interests
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-20">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-solar-panel text-2xl text-green-600 dark:text-green-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Solar Energy</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">Latest solar technology and installation guides</p>
+                        <div class="mt-4 text-green-600 dark:text-green-400 font-semibold">12 Articles</div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-thermometer-half text-2xl text-blue-600 dark:text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Heat Pumps</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">Efficient heating and cooling solutions</p>
+                        <div class="mt-4 text-blue-600 dark:text-blue-400 font-semibold">8 Articles</div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-euro-sign text-2xl text-purple-600 dark:text-purple-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Financial Aids</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">Grants, subsidies and financing options</p>
+                        <div class="mt-4 text-purple-600 dark:text-purple-400 font-semibold">15 Articles</div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-leaf text-2xl text-orange-600 dark:text-orange-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Sustainability</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">Green living and environmental impact</p>
+                        <div class="mt-4 text-orange-600 dark:text-orange-400 font-semibold">10 Articles</div>
+                    </div>
+                </div>
+
+                <!-- Latest Articles -->
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                        Latest Articles
+                    </h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300">
+                        Stay updated with our most recent insights and guides
+                    </p>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto mb-20">
+                    <!-- Article 1 -->
+                    <article class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2">
+                        <div class="h-48 bg-gradient-to-br from-green-400 to-blue-500 relative">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-medium text-white">Solar</span>
+                            </div>
+                            <div class="absolute inset-0 bg-black/20"></div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-4">
+                                <i class="fas fa-calendar mr-2"></i>
+                                <span>December 12, 2024</span>
+                                <span class="mx-2">•</span>
+                                <i class="fas fa-clock mr-2"></i>
+                                <span>5 min read</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                                How to Choose the Right Solar Panel System for Your Home
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                A comprehensive guide to selecting the perfect solar panel system based on your energy needs, roof space, and budget.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" alt="Author" class="w-8 h-8 rounded-full mr-3">
+                                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Sarah Johnson</span>
+                                </div>
+                                <button class="text-green-600 dark:text-green-400 font-semibold hover:text-green-700 dark:hover:text-green-300 transition-colors duration-200">
+                                    Read More →
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Article 2 -->
+                    <article class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2">
+                        <div class="h-48 bg-gradient-to-br from-blue-400 to-purple-500 relative">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-medium text-white">Heat Pumps</span>
+                            </div>
+                            <div class="absolute inset-0 bg-black/20"></div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-4">
+                                <i class="fas fa-calendar mr-2"></i>
+                                <span>December 10, 2024</span>
+                                <span class="mx-2">•</span>
+                                <i class="fas fa-clock mr-2"></i>
+                                <span>7 min read</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                                Air Source vs Ground Source Heat Pumps: Which is Better?
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                Compare the pros and cons of different heat pump types to make an informed decision for your heating needs.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face" alt="Author" class="w-8 h-8 rounded-full mr-3">
+                                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Michael Chen</span>
+                                </div>
+                                <button class="text-green-600 dark:text-green-400 font-semibold hover:text-green-700 dark:hover:text-green-300 transition-colors duration-200">
+                                    Read More →
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Article 3 -->
+                    <article class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2">
+                        <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500 relative">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-medium text-white">Aids</span>
+                            </div>
+                            <div class="absolute inset-0 bg-black/20"></div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-4">
+                                <i class="fas fa-calendar mr-2"></i>
+                                <span>December 8, 2024</span>
+                                <span class="mx-2">•</span>
+                                <i class="fas fa-clock mr-2"></i>
+                                <span>6 min read</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                                Complete Guide to Energy Renovation Grants in 2024
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                Updated information on all available government grants and financial aids for energy renovation projects.
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=32&h=32&fit=crop&crop=face" alt="Author" class="w-8 h-8 rounded-full mr-3">
+                                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Emma Davis</span>
+                                </div>
+                                <button class="text-green-600 dark:text-green-400 font-semibold hover:text-green-700 dark:hover:text-green-300 transition-colors duration-200">
+                                    Read More →
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                
+                <!-- Load More Button -->
+                <div class="text-center">
+                    <button class="inline-flex items-center px-8 py-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        <i class="fas fa-plus mr-2"></i>
+                        Load More Articles
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Subscription -->
+        <section class="py-20 lg:py-32 bg-gradient-to-r from-green-600 to-blue-600 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -translate-y-48 translate-x-48"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full translate-y-32 -translate-x-32"></div>
+            <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                <div class="max-w-4xl mx-auto text-center text-white">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-6">
+                        Stay Updated with Our Newsletter
+                    </h2>
+                    <p class="text-xl text-green-100 mb-8 max-w-2xl mx-auto">
+                        Get the latest energy transition insights, tips, and exclusive content delivered to your inbox every week.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                        <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-lg text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-white/50">
+                        <button class="px-8 py-4 bg-white text-green-600 font-semibold rounded-lg hover:bg-gray-100 transition-colors duration-200">
+                            Subscribe
+                        </button>
+                    </div>
+                    <p class="text-sm text-green-100 mt-4">
+                        No spam, unsubscribe at any time. We respect your privacy.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="relative bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white overflow-hidden">
+            <!-- Animated Background Elements -->
+            <div class="absolute inset-0">
+                <div class="absolute top-10 left-10 w-32 h-32 bg-green-500/10 rounded-full animate-pulse"></div>
+                <div class="absolute top-32 right-20 w-24 h-24 bg-blue-500/10 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+                <div class="absolute bottom-20 left-1/4 w-40 h-40 bg-purple-500/10 rounded-full animate-pulse" style="animation-delay: 2s;"></div>
+                <div class="absolute bottom-32 right-1/3 w-20 h-20 bg-pink-500/10 rounded-full animate-pulse" style="animation-delay: 3s;"></div>
+            </div>
+            
+            <!-- Main Footer Content -->
+            <div class="relative z-10">
+                <!-- Newsletter Section -->
+                <div class="border-b border-gray-700/50">
+                    <div class="container mx-auto px-4 lg:px-8 py-12">
+                        <div class="max-w-4xl mx-auto text-center">
+                            <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-full text-sm font-medium mb-6 animate-pulse">
+                                <i class="fas fa-envelope mr-2"></i>
+                                Stay Updated with Energy Solutions
+                            </div>
+                            <h3 class="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                Join Our Energy Revolution
+                            </h3>
+                            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                                Get the latest updates on energy solutions, exclusive offers, and tips for sustainable living.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto">
+                                <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 bg-white/10 backdrop-blur-sm border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                <button class="px-8 py-4 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                                    <i class="fas fa-paper-plane mr-2"></i>
+                                    Subscribe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Footer Grid -->
+                <div class="container mx-auto px-4 lg:px-8 py-16">
+                    <div class="grid lg:grid-cols-4 gap-12">
+                        <!-- Company Info -->
+                        <div class="lg:col-span-1">
+                            <div class="flex items-center mb-6">
+                                <div class="text-3xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                    <i class="fas fa-leaf mr-3 text-green-400"></i>EnergySol
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                Your trusted partner in energy transition, committed to sustainable solutions and exceptional service. We're building a greener future together.
+                            </p>
+                            <div class="flex space-x-4 mb-6">
+                                <a href="#" class="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                    <i class="fab fa-facebook-f text-lg"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                    <i class="fab fa-twitter text-lg"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                    <i class="fab fa-linkedin-in text-lg"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                    <i class="fab fa-instagram text-lg"></i>
+                                </a>
+                            </div>
+                            <div class="flex items-center text-green-400">
+                                <i class="fas fa-phone mr-3"></i>
+                                <span class="font-semibold">+33 1 23 45 67 89</span>
+                            </div>
+                        </div>
+
+                        <!-- Our Solutions -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                Our Solutions
+                            </h3>
+                            <ul class="space-y-4">
+                                <li>
+                                    <a href="solar-panels.html" class="flex items-center text-gray-300 hover:text-green-400 transition-all duration-300 group">
+                                        <i class="fas fa-solar-panel mr-3 text-green-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Solar Panels</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="heat-pump.html" class="flex items-center text-gray-300 hover:text-blue-400 transition-all duration-300 group">
+                                        <i class="fas fa-thermometer-half mr-3 text-blue-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Heat Pump</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="insulation.html" class="flex items-center text-gray-300 hover:text-purple-400 transition-all duration-300 group">
+                                        <i class="fas fa-home mr-3 text-purple-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Insulation</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="charging-station.html" class="flex items-center text-gray-300 hover:text-cyan-400 transition-all duration-300 group">
+                                        <i class="fas fa-charging-station mr-3 text-cyan-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Charging Station</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Company -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                Company
+                            </h3>
+                            <ul class="space-y-4">
+                                <li>
+                                    <a href="values.html" class="flex items-center text-gray-300 hover:text-green-400 transition-all duration-300 group">
+                                        <i class="fas fa-heart mr-3 text-green-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Our Values</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="values.html" class="flex items-center text-gray-300 hover:text-blue-400 transition-all duration-300 group">
+                                        <i class="fas fa-users mr-3 text-blue-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">About Us</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="blog.html" class="flex items-center text-gray-300 hover:text-purple-400 transition-all duration-300 group">
+                                        <i class="fas fa-blog mr-3 text-purple-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Our Blog</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="study.html" class="flex items-center text-gray-300 hover:text-pink-400 transition-all duration-300 group">
+                                        <i class="fas fa-envelope mr-3 text-pink-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Contact</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Support -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                Support
+                            </h3>
+                            <ul class="space-y-4">
+                                <li>
+                                    <a href="study.html" class="flex items-center text-gray-300 hover:text-green-400 transition-all duration-300 group">
+                                        <i class="fas fa-question-circle mr-3 text-green-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Help Center</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="aids.html" class="flex items-center text-gray-300 hover:text-blue-400 transition-all duration-300 group">
+                                        <i class="fas fa-hand-holding-usd mr-3 text-blue-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Aids & Grants</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="guide.html" class="flex items-center text-gray-300 hover:text-purple-400 transition-all duration-300 group">
+                                        <i class="fas fa-book mr-3 text-purple-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Free Guide</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="simulator.html" class="flex items-center text-gray-300 hover:text-cyan-400 transition-all duration-300 group">
+                                        <i class="fas fa-calculator mr-3 text-cyan-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Simulator</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Footer -->
+                <div class="border-t border-gray-700/50">
+                    <div class="container mx-auto px-4 lg:px-8 py-8">
+                        <div class="flex flex-col lg:flex-row justify-between items-center">
+                            <div class="text-center lg:text-left mb-4 lg:mb-0">
+                                <p class="text-gray-400">
+                                    &copy; 2024 EnergySol. All rights reserved. | 
+                                    <a href="#" class="text-green-400 hover:text-green-300 transition-colors duration-300">Privacy Policy</a> | 
+                                    <a href="#" class="text-green-400 hover:text-green-300 transition-colors duration-300">Terms of Service</a>
+                                </p>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <div class="flex items-center text-green-400">
+                                    <i class="fas fa-leaf mr-2 animate-pulse"></i>
+                                    <span class="text-sm font-medium">100% Green Energy</span>
+                                </div>
+                                <div class="flex items-center text-blue-400">
+                                    <i class="fas fa-shield-alt mr-2 animate-pulse"></i>
+                                    <span class="text-sm font-medium">Secure & Trusted</span>
+                                </div>
+                                <div class="flex items-center text-purple-400">
+                                    <i class="fas fa-award mr-2 animate-pulse"></i>
+                                    <span class="text-sm font-medium">Certified Quality</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Aids & Grants - Energy Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-white dark:bg-gray-900 transition-colors duration-300">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-lg z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl lg:text-3xl font-bold text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors duration-200">
+                        <i class="fas fa-leaf mr-2"></i>
+                        <span class="hidden sm:inline">Energy</span>Sol
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <div class="relative group">
+                        <button class="flex items-center text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">
+                            Our Solutions
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top">
+                            <div class="py-2">
+                                <a href="#" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-solar-panel mr-3 text-green-500"></i>
+                                    Solar Panels
+                                </a>
+                                <a href="#" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-thermometer-half mr-3 text-green-500"></i>
+                                    Heat Pump
+                                </a>
+                                <a href="#" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-home mr-3 text-green-500"></i>
+                                    Insulation
+                                </a>
+                                <a href="#" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-fire mr-3 text-green-500"></i>
+                                    Thermodynamic Tank
+                                </a>
+                                <a href="#" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-tools mr-3 text-green-500"></i>
+                                    Global Renovation
+                                </a>
+                                <a href="#" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-charging-station mr-3 text-green-500"></i>
+                                    Charging Station
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="values.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Our Values</a>
+                    <a href="aids.html" class="text-green-600 dark:text-green-400 font-medium border-b-2 border-green-600 dark:border-green-400">Aids</a>
+                                            <a href="guide.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Free Guide</a>
+                        <a href="blog.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Our Blog</a>
+                        <a href="simulator.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Simulator</a>
+                </nav>
+
+                <!-- Right Side Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- CTA Button -->
+                    <a href="study.html" class="hidden sm:inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl">
+                        <i class="fas fa-calculator mr-2"></i>
+                        Free Study
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="lg:hidden hidden">
+                <div class="py-4 border-t border-gray-200 dark:border-gray-700">
+                    <div class="space-y-2">
+                        <div class="relative">
+                            <button id="mobileSolutionsBtn" class="w-full flex items-center justify-between px-4 py-3 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200">
+                                <span class="font-medium">Our Solutions</span>
+                                <i class="fas fa-chevron-down transition-transform duration-200"></i>
+                            </button>
+                            <div id="mobileSolutionsMenu" class="hidden pl-4 space-y-1">
+                                <a href="#" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-solar-panel mr-2 text-green-500"></i>Solar Panels
+                                </a>
+                                <a href="#" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-thermometer-half mr-2 text-green-500"></i>Heat Pump
+                                </a>
+                                <a href="#" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-home mr-2 text-green-500"></i>Insulation
+                                </a>
+                                <a href="#" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-fire mr-2 text-green-500"></i>Thermodynamic Tank
+                                </a>
+                                <a href="#" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-tools mr-2 text-green-500"></i>Global Renovation
+                                </a>
+                                <a href="#" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-charging-station mr-2 text-green-500"></i>Charging Station
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <a href="values.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Our Values</a>
+                        <a href="aids.html" class="block px-4 py-3 text-green-600 dark:text-green-400 font-medium bg-green-50 dark:bg-green-900/20 rounded-lg">Aids</a>
+                                            <a href="guide.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Free Guide</a>
+                    <a href="blog.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Our Blog</a>
+                    <a href="simulator.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Simulator</a>
+                        
+                        <!-- Mobile CTA Button -->
+                        <a href="study.html" class="block mx-4 mt-4 px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg text-center transition-colors duration-200 shadow-lg">
+                            <i class="fas fa-calculator mr-2"></i>
+                            Free Study
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-16 lg:pt-20 min-h-screen">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-green-50 to-blue-50 dark:from-gray-800 dark:to-gray-900 py-20 lg:py-32">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6">
+                        <span class="text-green-600 dark:text-green-400">Financial</span> 
+                        <span class="text-gray-700 dark:text-gray-300">Aids</span>
+                    </h1>
+                    <p class="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Discover all the government aids and grants available to help you finance your energy transition project.
+                    </p>
+                    <div class="mt-8 flex flex-wrap justify-center gap-4">
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            Up to 70% savings
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            No income conditions
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            Fast processing
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Aids Section -->
+        <section class="py-20 lg:py-32 bg-white dark:bg-gray-900">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="max-w-6xl mx-auto">
+                    <!-- MaPrimeRénov' -->
+                    <div class="mb-20 lg:mb-32">
+                        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                            <div class="order-2 lg:order-1">
+                                <div class="bg-blue-100 dark:bg-blue-900/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                                    <i class="fas fa-home text-2xl text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+                                    MaPrimeRénov'
+                                </h2>
+                                <p class="text-lg lg:text-xl text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                    The main government aid for energy renovation. This grant helps you finance your energy transition work and can cover up to 90% of your project costs depending on your income.
+                                </p>
+                                <div class="space-y-4">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-euro-sign text-blue-500 mr-3 mt-1"></i>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900 dark:text-white">Amount:</h3>
+                                            <p class="text-gray-600 dark:text-gray-300">Up to €25,000 depending on income and work type</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-users text-blue-500 mr-3 mt-1"></i>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900 dark:text-white">Eligibility:</h3>
+                                            <p class="text-gray-600 dark:text-gray-300">All homeowners, regardless of income level</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-clock text-blue-500 mr-3 mt-1"></i>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900 dark:text-white">Processing:</h3>
+                                            <p class="text-gray-600 dark:text-gray-300">Payment within 15 days after work completion</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-1 lg:order-2">
+                                <div class="bg-gradient-to-br from-blue-400 to-indigo-500 rounded-3xl p-8 lg:p-12 text-white">
+                                    <div class="text-center">
+                                        <i class="fas fa-hand-holding-usd text-6xl mb-6 opacity-80"></i>
+                                        <h3 class="text-2xl font-bold mb-4">Primary Government Aid</h3>
+                                        <p class="text-lg opacity-90 mb-6">
+                                            The most accessible and generous aid for energy renovation projects.
+                                        </p>
+                                        <div class="text-4xl font-bold mb-2">€25,000</div>
+                                        <div class="text-sm opacity-80">Maximum amount</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Energy Saving Certificates -->
+                    <div class="mb-20 lg:mb-32">
+                        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                            <div class="order-1">
+                                <div class="bg-gradient-to-br from-green-400 to-emerald-500 rounded-3xl p-8 lg:p-12 text-white">
+                                    <div class="text-center">
+                                        <i class="fas fa-certificate text-6xl mb-6 opacity-80"></i>
+                                        <h3 class="text-2xl font-bold mb-4">Energy Saving Certificates</h3>
+                                        <p class="text-lg opacity-90 mb-6">
+                                            Additional financial support from energy suppliers.
+                                        </p>
+                                        <div class="text-4xl font-bold mb-2">€1,500</div>
+                                        <div class="text-sm opacity-80">Average bonus</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-2">
+                                <div class="bg-green-100 dark:bg-green-900/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                                    <i class="fas fa-certificate text-2xl text-green-600 dark:text-green-400"></i>
+                                </div>
+                                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+                                    Energy Saving Certificates (CEE)
+                                </h2>
+                                <p class="text-lg lg:text-xl text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                    Energy suppliers are required to help their customers save energy. This translates into financial bonuses that can be combined with MaPrimeRénov'.
+                                </p>
+                                <div class="space-y-4">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-plus text-green-500 mr-3 mt-1"></i>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900 dark:text-white">Cumulative:</h3>
+                                            <p class="text-gray-600 dark:text-gray-300">Can be combined with other aids</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-bolt text-green-500 mr-3 mt-1"></i>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900 dark:text-white">Energy suppliers:</h3>
+                                            <p class="text-gray-600 dark:text-gray-300">Obligated to provide these bonuses</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-calculator text-green-500 mr-3 mt-1"></i>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900 dark:text-white">Amount:</h3>
+                                            <p class="text-gray-600 dark:text-gray-300">€500 to €3,000 depending on work</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zero Interest Loan -->
+                    <div class="mb-20 lg:mb-32">
+                        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                            <div class="order-2 lg:order-1">
+                                <div class="bg-purple-100 dark:bg-purple-900/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                                    <i class="fas fa-percentage text-2xl text-purple-600 dark:text-purple-400"></i>
+                                </div>
+                                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+                                    Zero Interest Loan (Éco-PTZ)
+                                </h2>
+                                <p class="text-lg lg:text-xl text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                    A zero-interest loan to finance your energy renovation work. No interest, no fees, and up to 15 years to repay.
+                                </p>
+                                <div class="space-y-4">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-0 text-purple-500 mr-3 mt-1 font-bold"></i>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900 dark:text-white">Interest rate:</h3>
+                                            <p class="text-gray-600 dark:text-gray-300">0% - No interest to pay</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-calendar text-purple-500 mr-3 mt-1"></i>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900 dark:text-white">Duration:</h3>
+                                            <p class="text-gray-600 dark:text-gray-300">Up to 15 years to repay</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <i class="fas fa-euro-sign text-purple-500 mr-3 mt-1"></i>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-900 dark:text-white">Amount:</h3>
+                                            <p class="text-gray-600 dark:text-gray-300">Up to €30,000 per household</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-1 lg:order-2">
+                                <div class="bg-gradient-to-br from-purple-400 to-pink-500 rounded-3xl p-8 lg:p-12 text-white">
+                                    <div class="text-center">
+                                        <i class="fas fa-percentage text-6xl mb-6 opacity-80"></i>
+                                        <h3 class="text-2xl font-bold mb-4">0% Interest Loan</h3>
+                                        <p class="text-lg opacity-90 mb-6">
+                                            Finance your project without paying any interest.
+                                        </p>
+                                        <div class="text-4xl font-bold mb-2">€30,000</div>
+                                        <div class="text-sm opacity-80">Maximum loan</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aid Calculator Section -->
+        <section class="bg-gradient-to-r from-green-600 to-blue-600 py-20 lg:py-32">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-3xl lg:text-5xl font-bold text-white mb-6">
+                        Calculate Your Aids
+                    </h2>
+                    <p class="text-xl text-green-100 mb-12 max-w-3xl mx-auto">
+                        Use our simulator to instantly calculate all the aids you're eligible for based on your situation and project.
+                    </p>
+                    
+                    <!-- Calculator Form -->
+                    <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 lg:p-12">
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <div class="text-left">
+                                <label class="block text-white font-semibold mb-3">Type of Work</label>
+                                <select class="w-full px-4 py-3 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:border-white">
+                                    <option class="text-gray-800">Solar Panels</option>
+                                    <option class="text-gray-800">Heat Pump</option>
+                                    <option class="text-gray-800">Insulation</option>
+                                    <option class="text-gray-800">Thermodynamic Tank</option>
+                                    <option class="text-gray-800">Global Renovation</option>
+                                </select>
+                            </div>
+                            <div class="text-left">
+                                <label class="block text-white font-semibold mb-3">Annual Income</label>
+                                <select class="w-full px-4 py-3 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:border-white">
+                                    <option class="text-gray-800">Less than €15,000</option>
+                                    <option class="text-gray-800">€15,000 - €30,000</option>
+                                    <option class="text-gray-800">€30,000 - €50,000</option>
+                                    <option class="text-gray-800">More than €50,000</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button class="inline-flex items-center px-8 py-4 bg-white text-green-600 font-semibold rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            <i class="fas fa-calculator mr-2"></i>
+                            Calculate My Aids
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Aids Section -->
+        <section class="py-20 lg:py-32 bg-gray-50 dark:bg-gray-800">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+                            Other Available Aids
+                        </h2>
+                        <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                            Discover additional financial support options for your energy transition project.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Local Aids -->
+                        <div class="bg-white dark:bg-gray-700 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                            <div class="bg-orange-100 dark:bg-orange-900/20 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                                <i class="fas fa-city text-xl text-orange-600 dark:text-orange-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Local Aids</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                Many municipalities and regions offer additional financial support for energy renovation projects.
+                            </p>
+                            <div class="text-2xl font-bold text-orange-600 dark:text-orange-400">€5,000</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Average local aid</div>
+                        </div>
+
+                        <!-- VAT Reduction -->
+                        <div class="bg-white dark:bg-gray-700 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                            <div class="bg-red-100 dark:bg-red-900/20 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                                <i class="fas fa-percent text-xl text-red-600 dark:text-red-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">VAT Reduction</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                Reduced VAT rate of 5.5% for energy renovation work instead of the standard 20%.
+                            </p>
+                            <div class="text-2xl font-bold text-red-600 dark:text-red-400">5.5%</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">VAT rate</div>
+                        </div>
+
+                        <!-- Bank Loans -->
+                        <div class="bg-white dark:bg-gray-700 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                            <div class="bg-indigo-100 dark:bg-indigo-900/20 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                                <i class="fas fa-university text-xl text-indigo-600 dark:text-indigo-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Green Loans</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                Special bank loans with preferential rates for energy renovation projects.
+                            </p>
+                            <div class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">1.5%</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Average rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="bg-gray-900 text-white py-20 lg:py-32">
+            <div class="container mx-auto px-4 lg:px-8 text-center">
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6">
+                    Ready to Start Your Energy Transition?
+                </h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    Our experts will help you identify all the aids you're eligible for and guide you through the entire process.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="simulator.html" class="inline-flex items-center px-8 py-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        <i class="fas fa-calculator mr-2"></i>
+                        Free Aid Simulation
+                    </a>
+                    <a href="study.html" class="inline-flex items-center px-8 py-4 border-2 border-white text-white font-semibold rounded-lg transition-all duration-200 hover:bg-white hover:text-gray-900">
+                        <i class="fas fa-phone mr-2"></i>
+                        Speak to an Expert
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0">
+            <div class="absolute top-10 left-10 w-32 h-32 bg-green-500/10 rounded-full animate-pulse"></div>
+            <div class="absolute top-32 right-20 w-24 h-24 bg-blue-500/10 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute bottom-20 left-1/4 w-40 h-40 bg-purple-500/10 rounded-full animate-pulse" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-32 right-1/3 w-20 h-20 bg-pink-500/10 rounded-full animate-pulse" style="animation-delay: 3s;"></div>
+        </div>
+        
+        <!-- Main Footer Content -->
+        <div class="relative z-10">
+            <!-- Newsletter Section -->
+            <div class="border-b border-gray-700/50">
+                <div class="container mx-auto px-4 lg:px-8 py-12">
+                    <div class="max-w-4xl mx-auto text-center">
+                        <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-full text-sm font-medium mb-6 animate-pulse">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Stay Updated with Energy Solutions
+                        </div>
+                        <h3 class="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                            Join Our Energy Revolution
+                        </h3>
+                        <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                            Get the latest updates on energy solutions, exclusive offers, and tips for sustainable living.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto">
+                            <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 bg-white/10 backdrop-blur-sm border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            <button class="px-8 py-4 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Footer Grid -->
+            <div class="container mx-auto px-4 lg:px-8 py-16">
+                <div class="grid lg:grid-cols-4 gap-12">
+                    <!-- Company Info -->
+                    <div class="lg:col-span-1">
+                        <div class="flex items-center mb-6">
+                            <div class="text-3xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                <i class="fas fa-leaf mr-3 text-green-400"></i>EnergySol
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Your trusted partner in energy transition, committed to sustainable solutions and exceptional service. We're building a greener future together.
+                        </p>
+                        <div class="flex space-x-4 mb-6">
+                            <a href="#" class="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                <i class="fab fa-facebook-f text-lg"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                <i class="fab fa-twitter text-lg"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                <i class="fab fa-linkedin-in text-lg"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                <i class="fab fa-instagram text-lg"></i>
+                            </a>
+                        </div>
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-phone mr-3"></i>
+                            <span class="font-semibold">+33 1 23 45 67 89</span>
+                        </div>
+                    </div>
+
+                    <!-- Our Solutions -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                            Our Solutions
+                        </h3>
+                        <ul class="space-y-4">
+                            <li>
+                                <a href="solar-panels.html" class="flex items-center text-gray-300 hover:text-green-400 transition-all duration-300 group">
+                                    <i class="fas fa-solar-panel mr-3 text-green-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Solar Panels</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="heat-pump.html" class="flex items-center text-gray-300 hover:text-blue-400 transition-all duration-300 group">
+                                    <i class="fas fa-thermometer-half mr-3 text-blue-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Heat Pump</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="insulation.html" class="flex items-center text-gray-300 hover:text-purple-400 transition-all duration-300 group">
+                                    <i class="fas fa-home mr-3 text-purple-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Insulation</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="charging-station.html" class="flex items-center text-gray-300 hover:text-cyan-400 transition-all duration-300 group">
+                                    <i class="fas fa-charging-station mr-3 text-cyan-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Charging Station</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Company -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                            Company
+                        </h3>
+                        <ul class="space-y-4">
+                            <li>
+                                <a href="values.html" class="flex items-center text-gray-300 hover:text-green-400 transition-all duration-300 group">
+                                    <i class="fas fa-heart mr-3 text-green-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Our Values</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="values.html" class="flex items-center text-gray-300 hover:text-blue-400 transition-all duration-300 group">
+                                    <i class="fas fa-users mr-3 text-blue-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">About Us</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="blog.html" class="flex items-center text-gray-300 hover:text-purple-400 transition-all duration-300 group">
+                                    <i class="fas fa-blog mr-3 text-purple-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Our Blog</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="study.html" class="flex items-center text-gray-300 hover:text-pink-400 transition-all duration-300 group">
+                                    <i class="fas fa-envelope mr-3 text-pink-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Contact</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Support -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                            Support
+                        </h3>
+                        <ul class="space-y-4">
+                            <li>
+                                <a href="study.html" class="flex items-center text-gray-300 hover:text-green-400 transition-all duration-300 group">
+                                    <i class="fas fa-question-circle mr-3 text-green-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Help Center</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="aids.html" class="flex items-center text-gray-300 hover:text-blue-400 transition-all duration-300 group">
+                                    <i class="fas fa-hand-holding-usd mr-3 text-blue-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Aids & Grants</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="guide.html" class="flex items-center text-gray-300 hover:text-purple-400 transition-all duration-300 group">
+                                    <i class="fas fa-book mr-3 text-purple-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Free Guide</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="simulator.html" class="flex items-center text-gray-300 hover:text-cyan-400 transition-all duration-300 group">
+                                    <i class="fas fa-calculator mr-3 text-cyan-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                    <span class="group-hover:translate-x-1 transition-transform duration-300">Simulator</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700/50">
+                <div class="container mx-auto px-4 lg:px-8 py-8">
+                    <div class="flex flex-col lg:flex-row justify-between items-center">
+                        <div class="text-center lg:text-left mb-4 lg:mb-0">
+                            <p class="text-gray-400">
+                                &copy; 2024 EnergySol. All rights reserved. | 
+                                <a href="#" class="text-green-400 hover:text-green-300 transition-colors duration-300">Privacy Policy</a> | 
+                                <a href="#" class="text-green-400 hover:text-green-300 transition-colors duration-300">Terms of Service</a>
+                            </p>
+                        </div>
+                        <div class="flex items-center space-x-6">
+                            <div class="flex items-center text-green-400">
+                                <i class="fas fa-leaf mr-2 animate-pulse"></i>
+                                <span class="text-sm font-medium">100% Green Energy</span>
+                            </div>
+                            <div class="flex items-center text-blue-400">
+                                <i class="fas fa-shield-alt mr-2 animate-pulse"></i>
+                                <span class="text-sm font-medium">Secure & Trusted</span>
+                            </div>
+                            <div class="flex items-center text-purple-400">
+                                <i class="fas fa-award mr-2 animate-pulse"></i>
+                                <span class="text-sm font-medium">Certified Quality</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

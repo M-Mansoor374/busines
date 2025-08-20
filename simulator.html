@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Simulator - Energy Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-white dark:bg-gray-900 transition-colors duration-300">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-lg z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl lg:text-3xl font-bold text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors duration-200">
+                        <i class="fas fa-leaf mr-2"></i>
+                        <span class="hidden sm:inline">Energy</span>Sol
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <div class="relative group">
+                        <button class="flex items-center text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">
+                            Our Solutions
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top">
+                            <div class="py-2">
+                                <a href="solar-panels.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-solar-panel mr-3 text-green-500"></i>
+                                    Solar Panels
+                                </a>
+                                <a href="heat-pump.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-thermometer-half mr-3 text-green-500"></i>
+                                    Heat Pump
+                                </a>
+                                <a href="insulation.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-home mr-3 text-green-500"></i>
+                                    Insulation
+                                </a>
+                                <a href="thermodynamic-tank.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-fire mr-3 text-green-500"></i>
+                                    Thermodynamic Tank
+                                </a>
+                                <a href="global-renovation.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-tools mr-3 text-green-500"></i>
+                                    Global Renovation
+                                </a>
+                                <a href="charging-station.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-charging-station mr-3 text-green-500"></i>
+                                    Charging Station
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="values.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Our Values</a>
+                    <a href="aids.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Aids</a>
+                    <a href="guide.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Free Guide</a>
+                    <a href="blog.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200 font-medium">Our Blog</a>
+                    <a href="simulator.html" class="text-green-600 dark:text-green-400 font-medium border-b-2 border-green-600 dark:border-green-400">Simulator</a>
+                </nav>
+
+                <!-- Right Side Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- CTA Button -->
+                    <a href="study.html" class="hidden sm:inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl">
+                        <i class="fas fa-calculator mr-2"></i>
+                        Free Study
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="lg:hidden hidden">
+                <div class="py-4 border-t border-gray-200 dark:border-gray-700">
+                    <div class="space-y-2">
+                        <div class="relative">
+                            <button id="mobileSolutionsBtn" class="w-full flex items-center justify-between px-4 py-3 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200">
+                                <span class="font-medium">Our Solutions</span>
+                                <i class="fas fa-chevron-down transition-transform duration-200"></i>
+                            </button>
+                            <div id="mobileSolutionsMenu" class="hidden pl-4 space-y-1">
+                                <a href="solar-panels.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-solar-panel mr-2 text-green-500"></i>Solar Panels
+                                </a>
+                                <a href="heat-pump.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-thermometer-half mr-2 text-green-500"></i>Heat Pump
+                                </a>
+                                <a href="insulation.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-home mr-2 text-green-500"></i>Insulation
+                                </a>
+                                <a href="thermodynamic-tank.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-fire mr-2 text-green-500"></i>Thermodynamic Tank
+                                </a>
+                                <a href="global-renovation.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-tools mr-2 text-green-500"></i>Global Renovation
+                                </a>
+                                <a href="charging-station.html" class="block px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-200">
+                                    <i class="fas fa-charging-station mr-2 text-green-500"></i>Charging Station
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <a href="values.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Our Values</a>
+                        <a href="aids.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Aids</a>
+                        <a href="guide.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Free Guide</a>
+                        <a href="blog.html" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-200 font-medium">Our Blog</a>
+                        <a href="simulator.html" class="block px-4 py-3 text-green-600 dark:text-green-400 font-medium bg-green-50 dark:bg-green-900/20 rounded-lg">Simulator</a>
+                        
+                        <!-- Mobile CTA Button -->
+                        <a href="study.html" class="block mx-4 mt-4 px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg text-center transition-colors duration-200 shadow-lg">
+                            <i class="fas fa-calculator mr-2"></i>
+                            Free Study
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-16 lg:pt-20 min-h-screen">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-green-50 to-blue-50 dark:from-gray-800 dark:to-gray-900 py-20 lg:py-32">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6">
+                        <span class="text-green-600 dark:text-green-400">Energy</span> 
+                        <span class="text-gray-700 dark:text-gray-300">Simulator</span>
+                    </h1>
+                    <p class="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Calculate your potential savings and find the perfect energy solution for your home.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content will be added here -->
+        <section class="py-20 lg:py-32 bg-white dark:bg-gray-900">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                        Choose Your Calculator
+                    </h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300">
+                        Select the tool that best fits your needs
+                    </p>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Solar Calculator -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-8">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-solar-panel text-3xl text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Solar Calculator</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Calculate solar panel potential and savings</p>
+                        </div>
+                        <button id="solarCalcBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition-colors duration-200">
+                            Start Solar Calculation
+                        </button>
+                    </div>
+                    
+                    <!-- Energy Savings Calculator -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-8">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-chart-line text-3xl text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Savings Calculator</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Estimate your energy bill savings</p>
+                        </div>
+                        <button id="savingsCalcBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition-colors duration-200">
+                            Calculate Savings
+                        </button>
+                    </div>
+                    
+                    <!-- ROI Calculator -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-8">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-calculator text-3xl text-purple-600 dark:text-purple-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">ROI Calculator</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Calculate return on investment</p>
+                        </div>
+                        <button id="roiCalcBtn" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-lg transition-colors duration-200">
+                            Calculate ROI
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Interface -->
+        <section id="calculatorInterface" class="py-20 lg:py-32 bg-gray-50 dark:bg-gray-800 hidden">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white dark:bg-gray-900 rounded-3xl shadow-xl p-8 lg:p-12">
+                        <div class="text-center mb-8">
+                            <h2 id="calcTitle" class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                                Solar Panel Calculator
+                            </h2>
+                            <p id="calcDescription" class="text-xl text-gray-600 dark:text-gray-300">
+                                Enter your details to get personalized calculations
+                            </p>
+                        </div>
+                        
+                        <form id="calculatorForm" class="space-y-6">
+                            <!-- Form fields will be dynamically populated -->
+                        </form>
+                        
+                        <div id="results" class="mt-8 p-6 bg-green-50 dark:bg-green-900/20 rounded-2xl hidden">
+                            <h3 class="text-2xl font-bold text-green-600 dark:text-green-400 mb-4">Your Results</h3>
+                            <div id="resultsContent" class="space-y-4">
+                                <!-- Results will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="relative bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white overflow-hidden">
+            <!-- Animated Background Elements -->
+            <div class="absolute inset-0">
+                <div class="absolute top-10 left-10 w-32 h-32 bg-green-500/10 rounded-full animate-pulse"></div>
+                <div class="absolute top-32 right-20 w-24 h-24 bg-blue-500/10 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+                <div class="absolute bottom-20 left-1/4 w-40 h-40 bg-purple-500/10 rounded-full animate-pulse" style="animation-delay: 2s;"></div>
+                <div class="absolute bottom-32 right-1/3 w-20 h-20 bg-pink-500/10 rounded-full animate-pulse" style="animation-delay: 3s;"></div>
+            </div>
+            
+            <!-- Main Footer Content -->
+            <div class="relative z-10">
+                <!-- Newsletter Section -->
+                <div class="border-b border-gray-700/50">
+                    <div class="container mx-auto px-4 lg:px-8 py-12">
+                        <div class="max-w-4xl mx-auto text-center">
+                            <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-full text-sm font-medium mb-6 animate-pulse">
+                                <i class="fas fa-envelope mr-2"></i>
+                                Stay Updated with Energy Solutions
+                            </div>
+                            <h3 class="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                Join Our Energy Revolution
+                            </h3>
+                            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                                Get the latest updates on energy solutions, exclusive offers, and tips for sustainable living.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto">
+                                <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 bg-white/10 backdrop-blur-sm border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                <button class="px-8 py-4 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                                    <i class="fas fa-paper-plane mr-2"></i>
+                                    Subscribe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Footer Grid -->
+                <div class="container mx-auto px-4 lg:px-8 py-16">
+                    <div class="grid lg:grid-cols-4 gap-12">
+                        <!-- Company Info -->
+                        <div class="lg:col-span-1">
+                            <div class="flex items-center mb-6">
+                                <div class="text-3xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                    <i class="fas fa-leaf mr-3 text-green-400"></i>EnergySol
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                Your trusted partner in energy transition, committed to sustainable solutions and exceptional service. We're building a greener future together.
+                            </p>
+                            <div class="flex space-x-4 mb-6">
+                                <a href="#" class="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                    <i class="fab fa-facebook-f text-lg"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                    <i class="fab fa-twitter text-lg"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                    <i class="fab fa-linkedin-in text-lg"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-xl flex items-center justify-center text-white hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                    <i class="fab fa-instagram text-lg"></i>
+                                </a>
+                            </div>
+                            <div class="flex items-center text-green-400">
+                                <i class="fas fa-phone mr-3"></i>
+                                <span class="font-semibold">+33 1 23 45 67 89</span>
+                            </div>
+                        </div>
+
+                        <!-- Our Solutions -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                Our Solutions
+                            </h3>
+                            <ul class="space-y-4">
+                                <li>
+                                    <a href="solar-panels.html" class="flex items-center text-gray-300 hover:text-green-400 transition-all duration-300 group">
+                                        <i class="fas fa-solar-panel mr-3 text-green-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Solar Panels</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="heat-pump.html" class="flex items-center text-gray-300 hover:text-blue-400 transition-all duration-300 group">
+                                        <i class="fas fa-thermometer-half mr-3 text-blue-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Heat Pump</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="insulation.html" class="flex items-center text-gray-300 hover:text-purple-400 transition-all duration-300 group">
+                                        <i class="fas fa-home mr-3 text-purple-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Insulation</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="charging-station.html" class="flex items-center text-gray-300 hover:text-cyan-400 transition-all duration-300 group">
+                                        <i class="fas fa-charging-station mr-3 text-cyan-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Charging Station</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Company -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                Company
+                            </h3>
+                            <ul class="space-y-4">
+                                <li>
+                                    <a href="values.html" class="flex items-center text-gray-300 hover:text-green-400 transition-all duration-300 group">
+                                        <i class="fas fa-heart mr-3 text-green-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Our Values</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="values.html" class="flex items-center text-gray-300 hover:text-blue-400 transition-all duration-300 group">
+                                        <i class="fas fa-users mr-3 text-blue-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">About Us</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="blog.html" class="flex items-center text-gray-300 hover:text-purple-400 transition-all duration-300 group">
+                                        <i class="fas fa-blog mr-3 text-purple-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Our Blog</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="study.html" class="flex items-center text-gray-300 hover:text-pink-400 transition-all duration-300 group">
+                                        <i class="fas fa-envelope mr-3 text-pink-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Contact</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Support -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                                Support
+                            </h3>
+                            <ul class="space-y-4">
+                                <li>
+                                    <a href="study.html" class="flex items-center text-gray-300 hover:text-green-400 transition-all duration-300 group">
+                                        <i class="fas fa-question-circle mr-3 text-green-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Help Center</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="aids.html" class="flex items-center text-gray-300 hover:text-blue-400 transition-all duration-300 group">
+                                        <i class="fas fa-hand-holding-usd mr-3 text-blue-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Aids & Grants</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="guide.html" class="flex items-center text-gray-300 hover:text-purple-400 transition-all duration-300 group">
+                                        <i class="fas fa-book mr-3 text-purple-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Free Guide</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="simulator.html" class="flex items-center text-gray-300 hover:text-cyan-400 transition-all duration-300 group">
+                                        <i class="fas fa-calculator mr-3 text-cyan-500 group-hover:scale-110 transition-transform duration-300"></i>
+                                        <span class="group-hover:translate-x-1 transition-transform duration-300">Simulator</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Footer -->
+                <div class="border-t border-gray-700/50">
+                    <div class="container mx-auto px-4 lg:px-8 py-8">
+                        <div class="flex flex-col lg:flex-row justify-between items-center">
+                            <div class="text-center lg:text-left mb-4 lg:mb-0">
+                                <p class="text-gray-400">
+                                    &copy; 2024 EnergySol. All rights reserved. | 
+                                    <a href="#" class="text-green-400 hover:text-green-300 transition-colors duration-300">Privacy Policy</a> | 
+                                    <a href="#" class="text-green-400 hover:text-green-300 transition-colors duration-300">Terms of Service</a>
+                                </p>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <div class="flex items-center text-green-400">
+                                    <i class="fas fa-leaf mr-2 animate-pulse"></i>
+                                    <span class="text-sm font-medium">100% Green Energy</span>
+                                </div>
+                                <div class="flex items-center text-blue-400">
+                                    <i class="fas fa-shield-alt mr-2 animate-pulse"></i>
+                                    <span class="text-sm font-medium">Secure & Trusted</span>
+                                </div>
+                                <div class="flex items-center text-purple-400">
+                                    <i class="fas fa-award mr-2 animate-pulse"></i>
+                                    <span class="text-sm font-medium">Certified Quality</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    
+    <!-- Simulator Functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculatorInterface = document.getElementById('calculatorInterface');
+            const calcTitle = document.getElementById('calcTitle');
+            const calcDescription = document.getElementById('calcDescription');
+            const calculatorForm = document.getElementById('calculatorForm');
+            const results = document.getElementById('results');
+            const resultsContent = document.getElementById('resultsContent');
+            
+            // Calculator configurations
+            const calculators = {
+                solar: {
+                    title: 'Solar Panel Calculator',
+                    description: 'Calculate your solar potential and estimated savings',
+                    fields: [
+                        { type: 'number', name: 'monthlyBill', label: 'Monthly Electricity Bill (€)', placeholder: '150' },
+                        { type: 'number', name: 'roofArea', label: 'Available Roof Area (m²)', placeholder: '50' },
+                        { type: 'select', name: 'location', label: 'Location', options: ['North', 'South', 'East', 'West'] },
+                        { type: 'number', name: 'sunHours', label: 'Daily Sun Hours', placeholder: '4.5' }
+                    ]
+                },
+                savings: {
+                    title: 'Energy Savings Calculator',
+                    description: 'Estimate your potential energy bill savings',
+                    fields: [
+                        { type: 'number', name: 'currentBill', label: 'Current Monthly Bill (€)', placeholder: '200' },
+                        { type: 'select', name: 'energyType', label: 'Energy Type', options: ['Electricity', 'Gas', 'Oil', 'Wood'] },
+                        { type: 'number', name: 'houseSize', label: 'House Size (m²)', placeholder: '120' },
+                        { type: 'select', name: 'insulation', label: 'Current Insulation', options: ['Poor', 'Average', 'Good', 'Excellent'] }
+                    ]
+                },
+                roi: {
+                    title: 'ROI Calculator',
+                    description: 'Calculate return on investment for energy projects',
+                    fields: [
+                        { type: 'number', name: 'projectCost', label: 'Project Cost (€)', placeholder: '15000' },
+                        { type: 'number', name: 'annualSavings', label: 'Annual Energy Savings (€)', placeholder: '2000' },
+                        { type: 'number', name: 'maintenance', label: 'Annual Maintenance (€)', placeholder: '200' },
+                        { type: 'number', name: 'lifespan', label: 'Expected Lifespan (years)', placeholder: '25' }
+                    ]
+                }
+            };
+            
+            // Button event listeners
+            document.getElementById('solarCalcBtn').addEventListener('click', () => showCalculator('solar'));
+            document.getElementById('savingsCalcBtn').addEventListener('click', () => showCalculator('savings'));
+            document.getElementById('roiCalcBtn').addEventListener('click', () => showCalculator('roi'));
+            
+            function showCalculator(type) {
+                const calc = calculators[type];
+                calcTitle.textContent = calc.title;
+                calcDescription.textContent = calc.description;
+                
+                // Generate form fields
+                calculatorForm.innerHTML = calc.fields.map(field => {
+                    if (field.type === 'select') {
+                        return `
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">${field.label}</label>
+                                <select name="${field.name}" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                                    <option value="">Select ${field.label}</option>
+                                    ${field.options.map(option => `<option value="${option}">${option}</option>`).join('')}
+                                </select>
+                            </div>
+                        `;
+                    } else {
+                        return `
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">${field.label}</label>
+                                <input type="${field.type}" name="${field.name}" placeholder="${field.placeholder}" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                            </div>
+                        `;
+                    }
+                }).join('') + `
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition-colors duration-200">
+                        Calculate Results
+                    </button>
+                `;
+                
+                calculatorInterface.classList.remove('hidden');
+                results.classList.add('hidden');
+                
+                // Scroll to calculator
+                calculatorInterface.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Form submission
+            calculatorForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(calculatorForm);
+                const data = Object.fromEntries(formData);
+                
+                // Calculate results based on form data
+                let resultsHTML = '';
+                
+                if (data.monthlyBill) {
+                    // Solar calculation
+                    const monthlyBill = parseFloat(data.monthlyBill);
+                    const roofArea = parseFloat(data.roofArea);
+                    const sunHours = parseFloat(data.sunHours);
+                    
+                    const potentialSavings = monthlyBill * 0.7;
+                    const systemSize = roofArea * 0.15;
+                    const annualSavings = potentialSavings * 12;
+                    
+                    resultsHTML = `
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-600 dark:text-green-400 mb-2">System Size</h4>
+                                <p class="text-2xl font-bold">${systemSize.toFixed(1)} kWp</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-600 dark:text-green-400 mb-2">Monthly Savings</h4>
+                                <p class="text-2xl font-bold">€${potentialSavings.toFixed(0)}</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-600 dark:text-green-400 mb-2">Annual Savings</h4>
+                                <p class="text-2xl font-bold">€${annualSavings.toFixed(0)}</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-600 dark:text-green-400 mb-2">CO2 Reduction</h4>
+                                <p class="text-2xl font-bold">${(annualSavings * 0.5).toFixed(0)} kg/year</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (data.currentBill) {
+                    // Savings calculation
+                    const currentBill = parseFloat(data.currentBill);
+                    const potentialSavings = currentBill * 0.4;
+                    
+                    resultsHTML = `
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-600 dark:text-blue-400 mb-2">Potential Monthly Savings</h4>
+                                <p class="text-2xl font-bold">€${potentialSavings.toFixed(0)}</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-600 dark:text-blue-400 mb-2">Annual Savings</h4>
+                                <p class="text-2xl font-bold">€${(potentialSavings * 12).toFixed(0)}</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (data.projectCost) {
+                    // ROI calculation
+                    const projectCost = parseFloat(data.projectCost);
+                    const annualSavings = parseFloat(data.annualSavings);
+                    const maintenance = parseFloat(data.maintenance);
+                    const lifespan = parseFloat(data.lifespan);
+                    
+                    const netAnnualSavings = annualSavings - maintenance;
+                    const totalSavings = netAnnualSavings * lifespan;
+                    const roi = ((totalSavings - projectCost) / projectCost) * 100;
+                    const paybackPeriod = projectCost / netAnnualSavings;
+                    
+                    resultsHTML = `
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                                <h4 class="font-semibold text-purple-600 dark:text-purple-400 mb-2">ROI</h4>
+                                <p class="text-2xl font-bold">${roi.toFixed(1)}%</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                                <h4 class="font-semibold text-purple-600 dark:text-purple-400 mb-2">Payback Period</h4>
+                                <p class="text-2xl font-bold">${paybackPeriod.toFixed(1)} years</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                                <h4 class="font-semibold text-purple-600 dark:text-purple-400 mb-2">Total Savings</h4>
+                                <p class="text-2xl font-bold">€${totalSavings.toFixed(0)}</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg">
+                                <h4 class="font-semibold text-purple-600 dark:text-purple-400 mb-2">Net Profit</h4>
+                                <p class="text-2xl font-bold">€${(totalSavings - projectCost).toFixed(0)}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                resultsContent.innerHTML = resultsHTML;
+                results.classList.remove('hidden');
+                results.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
